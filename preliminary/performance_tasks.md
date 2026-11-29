@@ -34,14 +34,14 @@ Complete the steps below and fill in the `> block` sections
 3. Activate the `venv` as instructed by `uv`
 4. In order to complete the project, we need to install OpenCV. Fill in the following:
   - What role does OpenCV have in this project?
-  >
+  >Open Source Computer Vision Library is a library of modules that can be used with python (although the library is based on c++), to perform various video processing tasks. For this project it will be decoding video and allowing frames to be extracted/captured, and converted into numpy array for use within the program. The frames are required for the text on the images to be extracted.  
   - What is the `uv pip` command to install OpenCV?
   > `uv pip install opencv-python
   - What is the URL of this library's git repo?
   > [(https://github.com/opencv/opencv/releases/tag/5.1.0)](https://github.com/opencv/????-?????)
 5. Add OpenCV to your project using the `uv add` command:
   > `uv add name-of-open-cv-library
-
+uv add opencv-python
 6. Have the dependencies in the `pyproject.toml` changed? If so, how?
   >Yes, dependencies are now: dependencies = [
     "opencv-python>=5.1.0.95",
@@ -74,7 +74,7 @@ Tesseract consists of both an OCR Engine and a command line program. It is predo
 > how long ago was a commit made to the library: 18th February 2025 (~9 months ago)
 > does it have external dependencies: It requires python 3.6 or later, it is just a wrapper and still requires the tesseract ocr engine, and it uses the Python Imaging Library (PIL / pillow).
 > how does it suit the project requirements
-
+pytesseract is the python wrapper for Google's Tesseract OCR Engine, which allows optical character recognition of images in various formats, including jpg and png. This suits the project requirements because it is compatible with python, it can convert the images captured using opencv to extract the text from them, and it is open source.
 4. Use UV to add the dependency to your project and your `pyproject.toml`
 
 5. If your library has additional requirements (e.g. installing tesseract binaries), note it in your README.md
