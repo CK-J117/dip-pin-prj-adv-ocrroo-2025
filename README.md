@@ -15,3 +15,13 @@ dependencies = [
     "pytesseract>=0.3.13",
 ]  
 
+
+Use:
+1.Store mp4 format videos in a folder (resources), 
+2.Select the video with the drop down selection box on the right of screen and hit 'Load' 
+3. While the video plays, to capture the text in a frame hit 'Capture'
+Options - buttons across the top allow predefined colour schemes and contrast to be set for the text field.
+<img width="940" height="492" alt="image" src="https://github.com/user-attachments/assets/a12a10ea-344a-4c65-a260-49ed0e641c0d" />
+
+
+
