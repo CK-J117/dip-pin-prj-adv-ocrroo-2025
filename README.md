@@ -24,3 +24,8 @@ Options - buttons across the top allow predefined colour schemes and contrast to
 
 <img width="1063" height="573" alt="image" src="https://github.com/user-attachments/assets/67ff0446-5533-45fc-9dd1-c4bdc43d3018" />
 
+Links:
+[persona](/design/persona.md)
+[user-stories](/design/user-stories.md)
+
+![img.png](/design/wireframe.png)
