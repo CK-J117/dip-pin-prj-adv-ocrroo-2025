@@ -51,7 +51,8 @@ What does this person need from the application? What are their pain points?
 ### Relevant issue
 >
 > Link to an issue that covers a pain point relevant to the persona and explain why it is relevant.
->
+>[#2](/issues/2)
+> Website apps can have painful navigation - there can be multiple tabs required to get to the useful part of the application. The solution to this problem was firstly about the order or things on the page (or in the html), but secondly to provide a skip link right up the top, that jumps to the video selector.
 
 ### Validation
 
