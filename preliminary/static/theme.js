@@ -29,13 +29,21 @@ window.addEventListener('popstate', () => {
   });
 });
 
-//button for getting the text
-document.getElementById("ocr-btn").addEventListener("click", async () => {
+async function grabOcr() {
   const player = document.getElementById("player");
-  console.log("player:", player);
   if (!player) return;
   const t = player.currentTime;
   const res = await fetch(`/video/${player.dataset.vid}/frame/${t.toFixed(2)}/ocr`);
   const data = await res.json();
   document.getElementById("ocr-text").textContent = data.text;
+}
+
+// Button
+document.getElementById("ocr-btn").addEventListener("click", grabOcr);
+
+// Pause
+document.getElementById("player").addEventListener("pause", (e) => {
+  if (e.target.ended) return;
+  grabOcr();
 });
+
