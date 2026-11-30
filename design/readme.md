@@ -35,13 +35,17 @@ What is the user journey? What are the steps the user takes to achieve their goa
 
 - **Step 1**: [Choose videos, save them to resources folder]
 - **Step 2**: [Select the video via drop down selction and use button 'load']
-- **Step 3**: [Play the video, where there might be text displayed in the video that appears important press pause on the video or use button 'capture' and the text will be extracted, displaying on the text panel.]
+- **Step 3**: [Play the video, where there might be text displayed in the video that appears important press pause on the video or use button 'capture' and the text will be extracted, displaying on the text panel. ]
 - **Step 4**: [Continue or select a different video]
+- **NOTES**: [The text is also given a live marking, so the updates on the panel should trigger a screen reader automatically. Note also that using capture button instead of the pause will capture the frame without stopping the video playing]
 
 ## UI Interaction Patterns
+skip link - will enable the user to skip straight to the video selection and get started.  
+The tab order should allow them to select, load and then be directly using the video controls.  
+Pausing the video will trigger the text capture, and the live mark on the text item should trigger a screen reader automatically.
 
 What are the UI interaction patterns you will use in your project?
-
+see above
 ## AI Prompts
 
 Write down any AI prompts you came up with after your first session
