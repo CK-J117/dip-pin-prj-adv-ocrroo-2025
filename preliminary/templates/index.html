@@ -6,42 +6,41 @@
     <link rel="stylesheet" href="/static/style.css">
 </head>
 <body data-theme="{{ theme }}">
-
-  <nav class="theme-controls" aria-label="Display Options">
-    <span class="theme-label">Display:</span>
-    <a href="/?theme=" class="theme-btn btn-default {% if theme == '' %}active{% endif %}">Default</a>
-    <a href="/?theme=theme-high-contrast" class="theme-btn btn-high-contrast {% if theme == 'theme-high-contrast' %}active{% endif %}">High Contrast</a>
-    <a href="/?theme=theme-yellow-black" class="theme-btn btn-yellow-black {% if theme == 'theme-yellow-black' %}active{% endif %}">Yellow/Black</a>
-    <a href="/?theme=theme-blue-white" class="theme-btn btn-blue-white {% if theme == 'theme-blue-white' %}active{% endif %}">Blue/White</a>
-    <a href="/?theme=theme-cream" class="theme-btn btn-cream {% if theme == 'theme-cream' %}active{% endif %}">Cream</a>
-    <a href="/?theme=theme-dyslexia" class="theme-btn btn-dyslexia {% if theme == 'theme-dyslexia' %}active{% endif %}">Dyslexia</a>
-    <a href="/?theme=theme-irlen" class="theme-btn btn-irlen {% if theme == 'theme-irlen' %}active{% endif %}">Irlen</a>
-    <a href="/?theme=theme-photophobia" class="theme-btn btn-photophobia {% if theme == 'theme-photophobia' %}active{% endif %}">Light Sensitive</a>
-  </nav>
-
+<a class="skip-link" href="#video-selection">Skip to video selection</a>
+  <div class="theme-controls" role="group" aria-labelledby="theme-label">
+    <span id="theme-label" class="theme-label">Display:</span>
+    <a href="/?theme=" class="theme-btn btn-default {% if theme == '' %}active{% endif %}" {% if theme == '' %}aria-current="true"{% endif %}>Default</a>
+    <a href="/?theme=theme-high-contrast" class="theme-btn btn-high-contrast {% if theme == 'theme-high-contrast' %}active{% endif %}" {% if theme == 'theme-high-contrast' %}aria-current="true"{% endif %}>High Contrast</a>
+    <a href="/?theme=theme-yellow-black" class="theme-btn btn-yellow-black {% if theme == 'theme-yellow-black' %}active{% endif %}" {% if theme == 'theme-yellow-black' %}aria-current="true"{% endif %}>Yellow/Black</a>
+    <a href="/?theme=theme-blue-white" class="theme-btn btn-blue-white {% if theme == 'theme-blue-white' %}active{% endif %}" {% if theme == 'theme-blue-white' %}aria-current="true"{% endif %}>Blue/White</a>
+    <a href="/?theme=theme-cream" class="theme-btn btn-cream {% if theme == 'theme-cream' %}active{% endif %}" {% if theme == 'theme-cream' %}aria-current="true"{% endif %}>Cream</a>
+    <a href="/?theme=theme-dyslexia" class="theme-btn btn-dyslexia {% if theme == 'theme-dyslexia' %}active{% endif %}" {% if theme == 'theme-dyslexia' %}aria-current="true"{% endif %}>Dyslexia</a>
+    <a href="/?theme=theme-irlen" class="theme-btn btn-irlen {% if theme == 'theme-irlen' %}active{% endif %}" {% if theme == 'theme-irlen' %}aria-current="true"{% endif %}>Irlen</a>
+    <a href="/?theme=theme-photophobia" class="theme-btn btn-photophobia {% if theme == 'theme-photophobia' %}active{% endif %}" {% if theme == 'theme-photophobia' %}aria-current="true"{% endif %}>Light Sensitive</a>
+    </div>
 
     <div class="panel-container">
-        <div class="text-panel">
-            <div class="text-panel-header">
-                <h2>Text from Frame:</h2>
-                <button id="ocr-btn">Capture</button>
-
-            </div>
-            <pre id="ocr-text"></pre>
-        </div>
         <div class="video-panel">
           <form method="get" action="/" class="video-controls">
-            <select name="video_id">
+            <select id="video-selection" name="video_id" aria-label="Select video">
              {% for video_id, path in videos.items() %}
                 <option value="{{ video_id }}">{{ path.stem }}</option>
              {% endfor %}
             </select>
-            <button type="submit">Load</button>
+            <button type="submit">Load Video</button>
           </form>
           {% if video_id %}
             <video id="player" controls width="640" data-vid="{{ video_id }}" src="/video/{{ video_id }}/stream"></video>
           {% endif %}
         </div>
+        <div class="text-panel">
+            <div class="text-panel-header">
+                <h2>Text from Frame:</h2>
+                <button id="ocr-btn">Capture</button>
+            </div>
+            <pre id="ocr-text"></pre>
+        </div>
+
     </div>
 <script src="/static/theme.js"></script>
 </body>
